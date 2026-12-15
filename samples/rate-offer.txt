@@ -1,0 +1,12 @@
+SYNTHETIC EXAMPLE – not a real carrier offer
+Carrier: Example AI Ocean
+Reference: AI-001-v1
+Port of loading: DEHAM
+Port of discharge: CNSHA
+Equipment: HIGH_CUBE_40
+Validity: 2026-01-01 through 2030-12-31
+Transit: 35 days
+Ocean freight USD 1850 per container
+BAF USD 100 per TEU
+THC EUR 320 per container
+DOC EUR 65 per shipment

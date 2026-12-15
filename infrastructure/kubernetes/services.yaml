@@ -1,0 +1,114 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: rate-service}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: rate-service}}
+  template:
+    metadata: {labels: {app: rate-service}}
+    spec:
+      containers:
+        - name: rate-service
+          image: freight-rate-service:dev
+          imagePullPolicy: Never
+          ports: [{containerPort: 8081}]
+          env:
+            - {name: DB_URL, value: "jdbc:postgresql://postgres:5432/freight"}
+            - {name: DB_USER, value: "freight"}
+            - {name: DB_PASSWORD, value: "freight"}
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: 8081}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8081}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8081}
+            failureThreshold: 40
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: '1', memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: rate-service}
+spec:
+  selector: {app: rate-service}
+  ports: [{port: 8081, targetPort: 8081}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: import-service}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: import-service}}
+  template:
+    metadata: {labels: {app: import-service}}
+    spec:
+      containers:
+        - name: import-service
+          image: freight-import-service:dev
+          imagePullPolicy: Never
+          ports: [{containerPort: 8082}]
+          env:
+            - {name: CARRIER_URL, value: "http://frontend:8080"}
+            - {name: AI_ENABLED, value: "false"}
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: 8082}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8082}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: 8082}
+            failureThreshold: 40
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: '1', memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: import-service}
+spec:
+  selector: {app: import-service}
+  ports: [{port: 8082, targetPort: 8082}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: frontend}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: frontend}}
+  template:
+    metadata: {labels: {app: frontend}}
+    spec:
+      containers:
+        - name: frontend
+          image: freight-frontend:dev
+          imagePullPolicy: Never
+          ports: [{containerPort: 8080}]
+          readinessProbe:
+            httpGet: {path: /, port: 8080}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /, port: 8080}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          startupProbe:
+            httpGet: {path: /, port: 8080}
+            failureThreshold: 40
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: '1', memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: frontend}
+spec:
+  selector: {app: frontend}
+  ports: [{port: 8080, targetPort: 8080}]

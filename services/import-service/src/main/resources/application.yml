@@ -1,0 +1,24 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: import-service
+  servlet:
+    multipart:
+      max-file-size: 1MB
+      max-request-size: 2MB
+freight:
+  carrier-url: ${CARRIER_URL:http://localhost:8080}
+  carrier-path: ${CARRIER_PATH:/fixtures/carrier-rates.json}
+  ollama-url: ${OLLAMA_URL:http://localhost:11434}
+  ollama-model: ${OLLAMA_MODEL:qwen2.5:3b}
+  ai-enabled: ${AI_ENABLED:false}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true

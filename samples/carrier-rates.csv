@@ -1,0 +1,4 @@
+reference,carrier,origin,destination,equipment,valid_from,valid_to,transit_days,base_amount,currency,baf,thc_origin,thc_destination,doc_fee
+sample-001-v1,Example Ocean,DEHAM,CNSHA,HIGH_CUBE_40,2026-01-01,2030-12-31,33,1700,USD,180,160,180,60
+sample-002-v1,Example Atlantic,DEHAM,USNYC,DRY_20,2026-01-01,2030-12-31,15,1200,USD,120,100,110,50
+sample-003-v1,Invalid dates demo,DEHAM,CNSHA,HIGH_CUBE_40,2030-01-01,2026-01-01,31,1900,USD,150,160,180,50

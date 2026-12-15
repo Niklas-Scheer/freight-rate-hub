@@ -1,0 +1,4 @@
+# Optional override: use only for local JVM development, not the full Compose stack.
+services:
+  postgres:
+    ports: ["127.0.0.1:5432:5432"]
